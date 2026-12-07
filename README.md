@@ -37,4 +37,5 @@ pip install qiskit qiskit-ibm-runtime qiskit-aer pylatexenc matplotlib jupyter
 Colab의 설치 셀은 버전을 고정하지 않으므로 항상 최신 Qiskit이 설치됩니다. 그래서 다음 부분은 동작이 다를 수 있습니다.
 
 - **`ch2.ipynb`의 실제 IBM Quantum 하드웨어 셀**: `QiskitRuntimeService(channel="ibm_quantum", ...)`를 사용합니다. 최신 `qiskit-ibm-runtime`에서는 `"ibm_quantum"` 채널이 없어져 실패할 수 있습니다. 시뮬레이터(`qiskit-aer`) 셀은 영향이 없습니다.
+- **`python-dateutil` 충돌 경고**: Qiskit 설치 시 `python-dateutil`이 3.x로 올라가면 Colab에 기본 설치된 패키지(`google-cloud-bigquery`, `bigframes`, `holidays` 등)와 충돌한다는 pip 경고가 나옵니다. 그래서 설치 셀에서 `"python-dateutil<3"`으로 버전을 제한합니다.
 - **`ch6_2qft.ipynb`, `ch6_3qpe.ipynb`, `ch6_4shor.ipynb`**: `qiskit.circuit.library.QFT` 클래스를 사용합니다. 최신 Qiskit에서는 지원 중단(deprecation) 경고가 표시될 수 있습니다.
