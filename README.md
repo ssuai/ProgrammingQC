@@ -39,6 +39,6 @@ Colab의 설치 셀은 버전을 고정하지 않으므로 항상 최신 Qiskit�
 - **`ch2.ipynb`의 실제 IBM Quantum 하드웨어 셀**: 예전 IBM Quantum(`channel="ibm_quantum"`)은 종료되어, 최신 `qiskit-ibm-runtime`은 `"ibm_quantum_platform"` 채널만 받습니다. 노트북은 이 채널로 수정되어 있습니다.
   - 실행하려면 [IBM Quantum Platform](https://quantum.cloud.ibm.com)에서 API key를 발급받아 Colab Secret `IBM_QUANTUM_TOKEN`에 저장하세요(로컬에서는 같은 이름의 환경 변수). 설정 방법은 노트북의 해당 셀 바로 앞에 있습니다.
   - 교재에 나온 Job ID(`service.job('cvk9...')`)는 예전 플랫폼에서 만든 작업이라 새 플랫폼에서는 조회되지 않을 수 있습니다. 직접 실행한 작업의 Job ID로 바꿔 쓰세요.
-  - 시뮬레이터(`qiskit-aer`) 셀은 계정 없이 실행됩니다.
+  - 시뮬레이터(`qiskit-aer`) 셀은 계정 없이 실행됩니다. 실제 장비처럼 잡음이 섞인 결과는 `AerSimulator.from_backend(FakeSherbrooke())` 잡음 시뮬레이션 셀로 확인할 수 있습니다.
 - **`python-dateutil` 충돌 경고**: Qiskit 설치 시 `python-dateutil`이 3.x로 올라가면 Colab에 기본 설치된 패키지(`google-cloud-bigquery`, `bigframes`, `holidays` 등)와 충돌한다는 pip 경고가 나옵니다. 그래서 설치 셀에서 `"python-dateutil<3"`으로 버전을 제한합니다.
 - **`ch6_2qft.ipynb`, `ch6_3qpe.ipynb`, `ch6_4shor.ipynb`**: `qiskit.circuit.library.QFT` 클래스를 사용합니다. 최신 Qiskit에서는 지원 중단(deprecation) 경고가 표시될 수 있습니다.
